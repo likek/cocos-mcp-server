@@ -56,7 +56,7 @@ export class ToolTester {
         
         // Test execute scene script
         await this.runTest('scene', 'execute-scene-script', {
-            name: 'ben-cocos-mcp',
+            name: 'cocos-mcp-server',
             method: 'test-method',
             args: []
         });

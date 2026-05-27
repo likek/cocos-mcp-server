@@ -50,7 +50,7 @@ class ToolManager {
         }
     }
     getToolManagerSettingsPath() {
-        return path.join(Editor.Project.path, 'settings', 'ben-cocos-mcp-tool-manager.json');
+        return path.join(Editor.Project.path, 'settings', 'cocos-mcp-server-tool-manager.json');
     }
     ensureSettingsDir() {
         const settingsDir = path.dirname(this.getToolManagerSettingsPath());

@@ -250,7 +250,7 @@ class ServerTools {
     async handleServerRestart() {
         // 先返回结果，异步触发重启（重启会销毁当前服务器实例）
         setTimeout(() => {
-            Editor.Message.request('ben-cocos-mcp', 'restart-server-from-dist').catch((err) => {
+            Editor.Message.request('cocos-mcp-server', 'restart-server-from-dist').catch((err) => {
                 console.error('[ServerTools] restart failed:', err);
             });
         }, 200);

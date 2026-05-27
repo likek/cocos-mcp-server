@@ -90,7 +90,7 @@ exports.methods = {
      * @zh 打开 MCP 服务器面板
      */
     openPanel() {
-        Editor.Panel.open('ben-cocos-mcp');
+        Editor.Panel.open('cocos-mcp-server');
     },
     /**
      * @en Open tool manager panel
@@ -98,7 +98,7 @@ exports.methods = {
      */
     openToolManager() {
         // 当前项目仅保留主面板，工具管理在主面板 Tab 内。
-        Editor.Panel.open('ben-cocos-mcp');
+        Editor.Panel.open('cocos-mcp-server');
         return { success: true };
     },
     /**
@@ -161,9 +161,9 @@ exports.methods = {
             reloadServerConstructorFromDist();
             await recreateServer(previousSettings, true);
             // 关闭面板后短暂延迟再重新打开，确保新 dist 的 UI 被加载
-            Editor.Panel.close('ben-cocos-mcp');
+            Editor.Panel.close('cocos-mcp-server');
             await new Promise(resolve => setTimeout(resolve, 400));
-            Editor.Panel.open('ben-cocos-mcp');
+            Editor.Panel.open('cocos-mcp-server');
             return {
                 success: true,
                 running: true,

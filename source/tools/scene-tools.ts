@@ -199,7 +199,7 @@ export class SceneTools implements ToolExecutor {
             }).catch((err: Error) => {
                 // 备用方案：使用场景脚本
                 const options = {
-                    name: 'ben-cocos-mcp',
+                    name: 'cocos-mcp-server',
                     method: 'getCurrentSceneInfo',
                     args: []
                 };
@@ -468,7 +468,7 @@ export class SceneTools implements ToolExecutor {
             }).catch((err: Error) => {
                 // 备用方案：使用场景脚本
                 const options = {
-                    name: 'ben-cocos-mcp',
+                    name: 'cocos-mcp-server',
                     method: 'getSceneHierarchy',
                     args: [includeComponents]
                 };

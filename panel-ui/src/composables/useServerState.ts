@@ -17,7 +17,7 @@ import type {
 
 const DEFAULT_SETTINGS: ServerSettings = {
     port: 3000,
-    autoStart: false,
+    autoStart: true,
     debugLog: false,
     maxConnections: 10,
 };

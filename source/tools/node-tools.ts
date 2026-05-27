@@ -2045,7 +2045,7 @@ export class NodeTools implements ToolExecutor {
                 // Fallback: try using scene script execution
                 try {
                     const sceneScriptOptions = {
-                        name: 'ben-cocos-mcp',
+                        name: 'cocos-mcp-server',
                         method: 'attachScript',
                         args: [nodeUuid, scriptPath]
                     };

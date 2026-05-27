@@ -380,7 +380,7 @@ class ComponentTools {
             }).catch((err) => {
                 // 备用方案：使用场景脚本
                 const options = {
-                    name: 'ben-cocos-mcp',
+                    name: 'cocos-mcp-server',
                     method: 'addComponentToNode',
                     args: [nodeUuid, componentType]
                 };
@@ -511,7 +511,7 @@ class ComponentTools {
             }).catch((err) => {
                 // 备用方案：使用场景脚本
                 const options = {
-                    name: 'ben-cocos-mcp',
+                    name: 'cocos-mcp-server',
                     method: 'getNodeInfo',
                     args: [nodeUuid]
                 };
@@ -561,7 +561,7 @@ class ComponentTools {
             }).catch((err) => {
                 // 备用方案：使用场景脚本
                 const options = {
-                    name: 'ben-cocos-mcp',
+                    name: 'cocos-mcp-server',
                     method: 'getNodeInfo',
                     args: [nodeUuid]
                 };

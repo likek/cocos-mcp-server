@@ -218,7 +218,7 @@ export class MCPServer {
                 res.end(JSON.stringify({ success: true, message: 'Restart triggered' }));
                 // 异步触发主进程的热重启
                 setTimeout(() => {
-                    Editor.Message.request('ben-cocos-mcp', 'restart-server-from-dist').catch((err: any) => {
+                    Editor.Message.request('cocos-mcp-server', 'restart-server-from-dist').catch((err: any) => {
                         console.error('[MCP] restart via API failed:', err);
                     });
                 }, 100);
@@ -434,7 +434,7 @@ export class MCPServer {
                             }
                         },
                         serverInfo: {
-                            name: 'ben-cocos-mcp',
+                            name: 'cocos-mcp-server',
                             version: '1.0.0'
                         }
                     };

@@ -57,10 +57,10 @@ const DEFAULT_TOOL_MANAGER_SETTINGS = {
 };
 exports.DEFAULT_TOOL_MANAGER_SETTINGS = DEFAULT_TOOL_MANAGER_SETTINGS;
 function getSettingsPath() {
-    return path.join(Editor.Project.path, 'settings', 'ben-cocos-mcp-server.json');
+    return path.join(Editor.Project.path, 'settings', 'cocos-mcp-server-server.json');
 }
 function getToolManagerSettingsPath() {
-    return path.join(Editor.Project.path, 'settings', 'ben-cocos-mcp-tool-manager.json');
+    return path.join(Editor.Project.path, 'settings', 'cocos-mcp-server-tool-manager.json');
 }
 function ensureSettingsDir() {
     const settingsDir = path.dirname(getSettingsPath());

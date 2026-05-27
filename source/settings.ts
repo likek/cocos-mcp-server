@@ -4,7 +4,7 @@ import { MCPServerSettings, ToolManagerSettings, ToolConfiguration, ToolConfig }
 
 const DEFAULT_SETTINGS: MCPServerSettings = {
     port: 3000,
-    autoStart: false,
+    autoStart: true,
     enableDebugLog: false,
     allowedOrigins: ['*'],
     maxConnections: 10
@@ -17,11 +17,11 @@ const DEFAULT_TOOL_MANAGER_SETTINGS: ToolManagerSettings = {
 };
 
 function getSettingsPath(): string {
-    return path.join(Editor.Project.path, 'settings', 'ben-cocos-mcp-server.json');
+    return path.join(Editor.Project.path, 'settings', 'cocos-mcp-server-server.json');
 }
 
 function getToolManagerSettingsPath(): string {
-    return path.join(Editor.Project.path, 'settings', 'ben-cocos-mcp-tool-manager.json');
+    return path.join(Editor.Project.path, 'settings', 'cocos-mcp-server-tool-manager.json');
 }
 
 function ensureSettingsDir(): void {
