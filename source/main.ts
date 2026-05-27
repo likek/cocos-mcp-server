@@ -36,6 +36,12 @@ function normalizeSettings(input: IncomingSettings): MCPServerSettings {
     };
 }
 
+function getPersistedSettings(input?: IncomingSettings): MCPServerSettings {
+    const normalizedSettings = input ? normalizeSettings(input) : normalizeSettings(readSettings());
+    saveSettings(normalizedSettings);
+    return normalizedSettings;
+}
+
 function getCurrentSettings(): MCPServerSettings {
     return mcpServer ? mcpServer.getSettings() : readSettings();
 }
@@ -118,7 +124,7 @@ export const methods: { [key: string]: (...any: any) => any } = {
      */
     async startServer() {
         if (!mcpServer) {
-            const settings = normalizeSettings(readSettings());
+            const settings = getPersistedSettings();
             mcpServer = createServerInstance(settings);
         }
         syncEnabledTools(mcpServer);
@@ -155,9 +161,8 @@ export const methods: { [key: string]: (...any: any) => any } = {
      * @zh 更新服务器设置
      */
     async updateSettings(settings: IncomingSettings) {
-        const normalizedSettings = normalizeSettings(settings);
+        const normalizedSettings = getPersistedSettings(settings);
         const shouldKeepRunning = mcpServer ? mcpServer.getStatus().running : false;
-        saveSettings(normalizedSettings);
         await recreateServer(normalizedSettings, shouldKeepRunning);
         return {
             success: true,
@@ -520,7 +525,7 @@ export function load() {
     toolManager = new ToolManager();
     
     // 读取设置并创建服务实例
-    const settings = normalizeSettings(readSettings());
+    const settings = getPersistedSettings();
     mcpServer = createServerInstance(settings);
     
     // 如果设置了自动启动，则启动服务器
